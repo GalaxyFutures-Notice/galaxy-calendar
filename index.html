@@ -46,7 +46,6 @@
       gap: 14px;
     }
 
-    /* 精准控制外部 Logo 图片大小，完美适配原有布局 */
     .logo-img {
       width: 36px;
       height: 36px;
@@ -178,6 +177,10 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       gap: 16px;
+    }
+
+    .month-grid.hidden {
+      display: none;
     }
 
     /* ── MONTH CARD ── */
@@ -445,7 +448,6 @@
 
 <header>
   <div class="logo">
-    <!-- 请将 logo.png (或 logo.svg) 放在项目根目录下 -->
     <img src="logo.png" alt="Galaxy Futures Logo" class="logo-img">
     <div class="logo-text-group">
       <div class="logo-text">Galaxy Futures</div>
@@ -469,11 +471,13 @@
 </div>
 
 <div class="year-nav">
-  <button class="year-btn active">2026</button>
+  <button class="year-btn" onclick="switchYear(2026, this)">2026</button>
+  <button class="year-btn active" onclick="switchYear(2027, this)">2027</button>
 </div>
 
 <div class="grid-section">
-  <div class="month-grid">
+  <!-- 2026 网格 -->
+  <div class="month-grid hidden" id="grid-2026">
     <a href="calendars/2026-01.html" class="month-card available">
       <div class="card-top"><div class="month-num">01</div><div class="status-dot"></div></div>
       <div class="card-bottom"><div class="month-name">January</div><div class="month-year">2026</div></div>
@@ -514,17 +518,69 @@
       <div class="card-top"><div class="month-num">10</div><div class="status-dot"></div></div>
       <div class="card-bottom"><div class="month-name">October</div><div class="month-year">2026</div></div>
     </a>
-    <a href="calendars/2026-11.html" class="month-card current">
+    <a href="calendars/2026-11.html" class="month-card available">
       <div class="card-top"><div class="month-num">11</div><div class="status-dot"></div></div>
-      <div class="card-bottom">
-        <div class="month-name">November</div>
-        <div class="month-year">2026</div>
-        <span class="current-badge">Current</span>
-      </div>
+      <div class="card-bottom"><div class="month-name">November</div><div class="month-year">2026</div></div>
     </a>
     <a href="calendars/2026-12.html" class="month-card available">
       <div class="card-top"><div class="month-num">12</div><div class="status-dot"></div></div>
       <div class="card-bottom"><div class="month-name">December</div><div class="month-year">2026</div></div>
+    </a>
+  </div>
+
+  <!-- 2027 网格 -->
+  <div class="month-grid" id="grid-2027">
+    <a href="calendars/2027-01.html" class="month-card current">
+      <div class="card-top"><div class="month-num">01</div><div class="status-dot"></div></div>
+      <div class="card-bottom">
+        <div class="month-name">January</div>
+        <div class="month-year">2027</div>
+        <span class="current-badge">Current</span>
+      </div>
+    </a>
+    <a href="calendars/2027-02.html" class="month-card unavailable">
+      <div class="card-top"><div class="month-num">02</div><div class="status-dot"></div></div>
+      <div class="card-bottom"><div class="month-name">February</div><div class="month-year">2027</div></div>
+    </a>
+    <a href="calendars/2027-03.html" class="month-card unavailable">
+      <div class="card-top"><div class="month-num">03</div><div class="status-dot"></div></div>
+      <div class="card-bottom"><div class="month-name">March</div><div class="month-year">2027</div></div>
+    </a>
+    <a href="calendars/2027-04.html" class="month-card unavailable">
+      <div class="card-top"><div class="month-num">04</div><div class="status-dot"></div></div>
+      <div class="card-bottom"><div class="month-name">April</div><div class="month-year">2027</div></div>
+    </a>
+    <a href="calendars/2027-05.html" class="month-card unavailable">
+      <div class="card-top"><div class="month-num">05</div><div class="status-dot"></div></div>
+      <div class="card-bottom"><div class="month-name">May</div><div class="month-year">2027</div></div>
+    </a>
+    <a href="calendars/2027-06.html" class="month-card unavailable">
+      <div class="card-top"><div class="month-num">06</div><div class="status-dot"></div></div>
+      <div class="card-bottom"><div class="month-name">June</div><div class="month-year">2027</div></div>
+    </a>
+    <a href="calendars/2027-07.html" class="month-card unavailable">
+      <div class="card-top"><div class="month-num">07</div><div class="status-dot"></div></div>
+      <div class="card-bottom"><div class="month-name">July</div><div class="month-year">2027</div></div>
+    </a>
+    <a href="calendars/2027-08.html" class="month-card unavailable">
+      <div class="card-top"><div class="month-num">08</div><div class="status-dot"></div></div>
+      <div class="card-bottom"><div class="month-name">August</div><div class="month-year">2027</div></div>
+    </a>
+    <a href="calendars/2027-09.html" class="month-card unavailable">
+      <div class="card-top"><div class="month-num">09</div><div class="status-dot"></div></div>
+      <div class="card-bottom"><div class="month-name">September</div><div class="month-year">2027</div></div>
+    </a>
+    <a href="calendars/2027-10.html" class="month-card unavailable">
+      <div class="card-top"><div class="month-num">10</div><div class="status-dot"></div></div>
+      <div class="card-bottom"><div class="month-name">October</div><div class="month-year">2027</div></div>
+    </a>
+    <a href="calendars/2027-11.html" class="month-card unavailable">
+      <div class="card-top"><div class="month-num">11</div><div class="status-dot"></div></div>
+      <div class="card-bottom"><div class="month-name">November</div><div class="month-year">2027</div></div>
+    </a>
+    <a href="calendars/2027-12.html" class="month-card unavailable">
+      <div class="card-top"><div class="month-num">12</div><div class="status-dot"></div></div>
+      <div class="card-bottom"><div class="month-name">December</div><div class="month-year">2027</div></div>
     </a>
   </div>
 </div>
@@ -554,6 +610,15 @@
 </footer>
 
 <script>
+  function switchYear(year, btn) {
+    document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.month-grid').forEach(grid => grid.classList.add('hidden'));
+    const targetGrid = document.getElementById('grid-' + year);
+    if (targetGrid) targetGrid.classList.remove('hidden');
+  }
+
   const reportsData = [
     {
       title: "Monthly Market Update — October",
